@@ -12,7 +12,7 @@ import kotlin.time.measureTimedValue
 abstract class AdventSolver {
 
     /**
-     * Contains `File` values of both input files
+     * Contains `File` instance of dedicated `input file`
      */
     abstract val inputPath: File
 
