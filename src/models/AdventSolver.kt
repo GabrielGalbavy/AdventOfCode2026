@@ -1,5 +1,6 @@
 ﻿package models
 
+import java.io.File
 import kotlin.time.measureTimedValue
 
 
@@ -11,17 +12,22 @@ import kotlin.time.measureTimedValue
 abstract class AdventSolver {
 
     /**
+     * Contains `File` values of both input files
+     */
+    abstract val inputPath: File
+
+    /**
      * Actual `solution algorithm` for defined `Advent Day`
      */
-    abstract fun solveFirst(): UInt
-    abstract fun solveSecond(): UInt
+    abstract fun solveFirst(): Int
+    abstract fun solveSecond(): Int
 
     /**
      * Runs `solve()` fun while tracking time of computing
      */
     fun runTimed() {
         try {
-            val (resultFirst, durationFirst) = measureTimedValue { solveSecond() }
+            val (resultFirst, durationFirst) = measureTimedValue { solveFirst() }
             println("First Solution \n Res: $resultFirst | Solved within $durationFirst")
         } catch (e: Exception) {
             println("Error: ${e.message}")
