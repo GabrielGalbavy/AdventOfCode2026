@@ -1,5 +1,8 @@
+import models.AdventSolver
 import solutions.DayOne
+import solutions.DayTwo
 
 fun main() {
-    DayOne().runTimed()
+    val calendar: List<AdventSolver> = listOf(DayOne(), DayTwo())
+    calendar.forEach { it.runTimed() }
 }
