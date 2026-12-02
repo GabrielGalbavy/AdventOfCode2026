@@ -10,6 +10,7 @@ import kotlin.time.measureTimedValue
  * See `https://adventofcode.com` for more info
  */
 abstract class AdventSolver {
+    val separator = "\n=================================\n"
 
     /**
      * Contains `File` instance of dedicated `input file`
@@ -39,6 +40,8 @@ abstract class AdventSolver {
         } catch (e: Exception) {
             println("Error: ${e.message}")
         }
+
+        println(separator)
 
         return
     }
