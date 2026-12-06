@@ -10,7 +10,10 @@ import kotlin.time.measureTimedValue
  * See `https://adventofcode.com` for more info
  */
 abstract class AdventSolver {
-    val separator = "\n=================================\n"
+    abstract val dayNumber: String
+    private fun printSeparator() {
+        print("\n===============| Day no. $dayNumber |===============\n")
+    }
 
     /**
      * Contains `File` instance of dedicated `input file`
@@ -27,6 +30,7 @@ abstract class AdventSolver {
      * Runs `solve()` fun while tracking time of computing
      */
     fun runTimed() {
+        printSeparator()
         try {
             val (resultFirst, durationFirst) = measureTimedValue { solveFirst() }
             println("First Solution \n Res: $resultFirst | Solved within $durationFirst")
@@ -40,9 +44,6 @@ abstract class AdventSolver {
         } catch (e: Exception) {
             println("Error: ${e.message}")
         }
-
-        println(separator)
-
         return
     }
 }

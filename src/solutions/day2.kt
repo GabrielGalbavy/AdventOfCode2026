@@ -4,7 +4,7 @@ import models.AdventSolver
 import java.io.File
 
 class DayTwo : AdventSolver() {
-
+    override val dayNumber: String = "2"
     override val inputPath: File = File("src/input/day2.txt")
     var input = inputPath.readText().removePrefix("\uFEFF").trim().toCharArray()
     val off = mapOf('r' to 5, 'o' to 4, 'y' to 3, 'g' to 2, 'b' to 1, 'v' to 0)
