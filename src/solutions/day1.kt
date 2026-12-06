@@ -4,7 +4,7 @@ import models.AdventSolver
 import java.io.File
 
 class DayOne : AdventSolver() {
-
+    override val dayNumber: String = "1"
     override val inputPath: File = File("src/input/day1.txt")
 
     override fun solveFirst(): Int {
@@ -20,9 +20,8 @@ class DayOne : AdventSolver() {
     }
 
     fun backEndLogic(): MutableList<Pair<Int, Int>> {
-        val input =
-            inputPath.readText().removePrefix("\uFEFF").trim().split(Regex("\\s+")).map { it.toInt() }.sorted()
-                .toMutableList()
+        val input = inputPath.readText().removePrefix("\uFEFF").trim().split(Regex("\\s+")).map { it.toInt() }.sorted()
+            .toMutableList()
         val dataSet: MutableList<Pair<Int, Int>> = mutableListOf()
         var lastId = input.first()
         var size = 0
