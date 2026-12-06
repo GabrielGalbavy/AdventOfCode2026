@@ -9,6 +9,7 @@ class DayThree : AdventSolver() {
     val input = inputPath.readText().removePrefix("\uFEFF").trim().split(Regex("\\s+"))
     val forestWidth = input[0].length
     val forestDepth = input.size
+
     override fun solveFirst(): Int {
         var res = 0
         input.forEachIndexed { lineNumber, line ->
@@ -38,25 +39,39 @@ class DayThree : AdventSolver() {
         return res
     }
 
-
     override fun solveSecond(): Int {
+        var res = 0
         val treeGrid = input.map { it.toCharArray() }.toTypedArray()
 
         for (treeY in 0..forestDepth) {
             for (treeX in 0..forestWidth) {
-                // we iterate through each tree on the map
-                // now we need to try every other tree that is located east from our current tree, up and down with checkRotation fun
+                for (subY in treeY + 1..<forestDepth) {
+                    for (subX in treeX + 1..<forestWidth) {
+                        if (treeGrid[subX][subY] == '#') {
+                            val squareCandidate = getPositions(treeX, treeY, subX - treeX, subY - treeY)
+                            var weGotAMatch = true
+                            try {
+                                squareCandidate.forEach {
+                                    if (treeGrid[it.first][it.second] != '#') weGotAMatch = false
+                                }
+                                if (weGotAMatch) {
+                                    res++
+                                }
+                            } catch (e: Exception) {
+                            }
+                        }
+                    }
+                }
             }
         }
-
-
-        return -1
+        return res
     }
 
-    fun checkRotation(x: Int, y: Int, right: Int, down: Int): Boolean {
-        // we take initial position of a tree, and with vectors we locate candidate for a corner
-        // we check each corner by updating the initial pos to checked corner
-        // once we find 4 corners, we have a square
-        TODO()
+    fun getPositions(x: Int, y: Int, right: Int, down: Int): Array<Pair<Int, Int>> {
+        val firstTree = (x to y)
+        val secondTree = (firstTree.first + right to firstTree.second + down)
+        val thirdTree = (secondTree.first - down to secondTree.second + right)
+        val fourthTree = (thirdTree.first - right to thirdTree.second - down)
+        return arrayOf(firstTree, secondTree, thirdTree, fourthTree)
     }
 }
