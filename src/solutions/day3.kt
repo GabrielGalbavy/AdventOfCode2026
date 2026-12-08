@@ -64,6 +64,7 @@ class DayThree : AdventSolver() {
                 }
             }
         }
+        res += solveFirst()
         return res
     }
 
